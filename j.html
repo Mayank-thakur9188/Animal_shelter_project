@@ -1,0 +1,314 @@
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Available Animals - PawCare</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #101d35;
+        font-family: Arial, sans-serif;
+      }
+
+      /* Navbar */
+
+      header {
+        background-color: #101d35;
+        padding: 15px 35px;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        color: #fff7eb;
+        font-size: 25px;
+        font-weight: bold;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+      }
+
+      nav ul li {
+        color: #fff7eb;
+        font-size: 15px;
+        cursor: pointer;
+      }
+
+      nav ul li:hover {
+        color: #f4b183;
+      }
+
+      .login {
+        background-color: #f8c65b;
+        color: #101d35;
+        padding: 10px 25px;
+        border-radius: 25px;
+        border: none;
+      }
+
+      /* Main Section */
+
+      .main {
+        background-color: #fff1df;
+        min-height: 650px;
+        margin: 10px;
+        border-radius: 30px;
+        padding: 35px;
+      }
+
+      /* Heading */
+
+      .heading {
+        text-align: center;
+        color: #101d35;
+      }
+
+      .heading h1 {
+        font-size: 35px;
+      }
+
+      .heading p {
+        margin-top: 10px;
+        color: #59603d;
+      }
+
+      /* Search and Filters */
+
+      .search-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 30px 0;
+        gap: 15px;
+      }
+
+      .search {
+        width: 350px;
+        height: 45px;
+        background-color: white;
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        padding: 0 15px;
+      }
+
+      .search input {
+        border: none;
+        outline: none;
+        width: 100%;
+        font-size: 15px;
+      }
+
+      .filters {
+        display: flex;
+        gap: 12px;
+      }
+
+      .filters button {
+        padding: 12px 25px;
+        border-radius: 25px;
+        border: none;
+        background-color: white;
+        color: #101d35;
+        cursor: pointer;
+      }
+
+      .filters button.active,
+      .filters button:hover {
+        background-color: #101d35;
+        color: white;
+      }
+
+      /* Animal Cards */
+
+      .animal-container {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+      }
+
+      .card {
+        width: 250px;
+        background-color: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px #00000015;
+      }
+
+      .card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+      }
+
+      .card-info {
+        padding: 15px;
+      }
+
+      .card-info h2 {
+        color: #101d35;
+        font-size: 19px;
+      }
+
+      .card-info p {
+        color: #59603d;
+        font-size: 14px;
+        margin-top: 8px;
+      }
+
+      .available {
+        display: inline-block;
+        background-color: #d8f3df;
+        color: #25864c;
+        padding: 5px 10px;
+        border-radius: 15px;
+        font-size: 12px;
+        margin-bottom: 10px;
+      }
+
+      .details {
+        width: 100%;
+        background-color: #f8c65b;
+        color: #101d35;
+        border: none;
+        padding: 12px;
+        border-radius: 25px;
+        margin-top: 15px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .details:hover {
+        background-color: #e9ae35;
+      }
+
+      /* Responsive */
+
+      @media (max-width: 750px) {
+        nav ul {
+          gap: 10px;
+        }
+
+        .search-container {
+          flex-direction: column;
+        }
+
+        .search {
+          width: 100%;
+        }
+
+        .filters {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <nav>
+        <div class="logo">🐾 PawCare</div>
+
+        <ul>
+          <li>Home</li>
+          <li>Animals</li>
+          <li>Adopt</li>
+          <li>Visit</li>
+          <li>Foster</li>
+          <li>About</li>
+        </ul>
+
+        <button class="login">Login</button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <div class="heading">
+        <h1>🐾 Our Available Animals</h1>
+
+        <p>Find your perfect companion</p>
+      </div>
+
+      <div class="search-container">
+        <div class="search">
+          <input type="text" placeholder="🔍 Search animals..." />
+        </div>
+
+        <div class="filters">
+          <button class="active">All</button>
+          <button>Dogs</button>
+          <button>Cats</button>
+          <button>Others</button>
+        </div>
+      </div>
+
+      <div class="animal-container">
+        <!-- Dog 1 -->
+
+        <div class="card">
+          <img src="husky.jpg" alt="Siberian Husky" />
+
+          <div class="card-info">
+            <span class="available">Available</span>
+
+            <h2>Siberian Husky</h2>
+
+            <p>2 Years • Male</p>
+
+            <button class="details">View Details →</button>
+          </div>
+        </div>
+
+        <!-- Dog 2 -->
+
+        <div class="card">
+          <img src="golden.jpg" alt="Golden Retriever" />
+
+          <div class="card-info">
+            <span class="available">Available</span>
+
+            <h2>Golden Retriever</h2>
+
+            <p>3 Years • Female</p>
+
+            <button class="details">View Details →</button>
+          </div>
+        </div>
+
+        <!-- Cat -->
+
+        <div class="card">
+          <img src="cat.jpg" alt="Maine Coon" />
+
+          <div class="card-info">
+            <span class="available">Available</span>
+
+            <h2>Maine Coon</h2>
+
+            <p>1 Year • Male</p>
+
+            <button class="details">View Details →</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
+```

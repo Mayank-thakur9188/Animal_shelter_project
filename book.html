@@ -1,0 +1,170 @@
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book a Visit | PawCare</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #101d35;
+        font-family: Arial, sans-serif;
+        color: white;
+      }
+
+      header {
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 25px;
+        font-weight: bold;
+        color: #fff7eb;
+      }
+
+      .back {
+        color: white;
+        text-decoration: none;
+      }
+
+      .back:hover {
+        color: #f8c65b;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 550px;
+        margin: 50px auto;
+        background-color: #fff7eb;
+        color: #101d35;
+        padding: 35px;
+        border-radius: 20px;
+      }
+
+      .container h1 {
+        text-align: center;
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 30px;
+      }
+
+      .form-group {
+        margin-bottom: 22px;
+      }
+
+      label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 15px;
+        outline: none;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: #238b5b;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 15px;
+        background-color: #f8c65b;
+        color: #101d35;
+        border: none;
+        border-radius: 30px;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .submit-btn:hover {
+        background-color: #e5ae3d;
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          padding: 25px 20px;
+        }
+
+        header {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">🐾 PawCare</div>
+      <a href="animals.html" class="back">← Back to Animals</a>
+    </header>
+
+    <div class="container">
+      <h1>📅 Book a Visit</h1>
+
+      <p class="subtitle">Choose your animal and preferred visit date.</p>
+
+      <form id="visitForm" onsubmit="bookVisit(event)">
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" placeholder="Enter your email address" required />
+        </div>
+
+        <div class="form-group">
+          <label>Select Animal *</label>
+          <select required>
+            <option value="">Choose an animal</option>
+            <option>Dog</option>
+            <option>Cat</option>
+            <option>Rabbit</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Preferred Visit Date *</label>
+          <input type="date" id="visitDate" required />
+        </div>
+
+        <button type="submit" class="submit-btn">Confirm Visit ♡</button>
+      </form>
+    </div>
+
+    <script>
+      document.getElementById("visitDate").min = new Date().toLocaleDateString(
+        "en-CA",
+      );
+
+      function bookVisit(event) {
+        event.preventDefault();
+
+        alert("Your visit request has been submitted successfully! 🐾");
+
+        event.target.reset();
+      }
+    </script>
+  </body>
+</html>
+```

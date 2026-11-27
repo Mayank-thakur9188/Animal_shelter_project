@@ -1,0 +1,256 @@
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adoption Application | PawCare</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #101d35;
+        color: white;
+      }
+
+      /* Header */
+
+      header {
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 25px;
+        font-weight: bold;
+        color: #fff7eb;
+      }
+
+      .back {
+        color: white;
+        text-decoration: none;
+        font-size: 15px;
+      }
+
+      .back:hover {
+        color: #f8c65b;
+      }
+
+      /* Main Form */
+
+      .container {
+        width: 90%;
+        max-width: 650px;
+        margin: 30px auto 50px;
+        background-color: #fff7eb;
+        color: #101d35;
+        padding: 35px;
+        border-radius: 20px;
+      }
+
+      .container h1 {
+        text-align: center;
+        margin-bottom: 10px;
+        font-size: 30px;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 25px;
+        line-height: 1.5;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 15px;
+        outline: none;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: #238b5b;
+      }
+
+      textarea {
+        height: 100px;
+        resize: vertical;
+      }
+
+      .pet-section {
+        display: none;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 15px;
+        background-color: #f8c65b;
+        color: #101d35;
+        border: none;
+        border-radius: 30px;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+
+      .submit-btn:hover {
+        background-color: #e5ae3d;
+      }
+
+      .note {
+        text-align: center;
+        margin-top: 20px;
+        color: #777;
+        font-size: 13px;
+      }
+
+      /* Responsive */
+
+      @media (max-width: 600px) {
+        .container {
+          padding: 25px 20px;
+        }
+
+        header {
+          padding: 20px;
+        }
+
+        .container h1 {
+          font-size: 25px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">🐾 PawCare</div>
+
+      <a href="rabbit.html" class="back">← Back</a>
+    </header>
+
+    <div class="container">
+      <h1>🐾 Adoption Application</h1>
+
+      <p class="subtitle">
+        Give a loving animal a forever home. Please fill out the form below.
+      </p>
+
+      <form id="adoptionForm" onsubmit="submitForm(event)">
+        <!-- Name -->
+
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" placeholder="Enter your full name" required />
+        </div>
+
+        <!-- Mobile Number -->
+
+        <div class="form-group">
+          <label>Mobile Number *</label>
+          <input
+            type="tel"
+            placeholder="Enter your 10 digit mobile number"
+            pattern="[0-9]{10}"
+            maxlength="10"
+            required
+          />
+        </div>
+
+        <!-- Previous Adoption -->
+
+        <div class="form-group">
+          <label>Have you adopted a pet before? *</label>
+
+          <select id="previousAdoption" onchange="showPet()" required>
+            <option value="">Select an option</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+
+        <!-- Previous Pet -->
+
+        <div class="form-group pet-section" id="petSection">
+          <label>Which pet did you adopt?</label>
+
+          <select id="petType">
+            <option value="">Select pet</option>
+            <option value="Dog">Dog</option>
+            <option value="Cat">Cat</option>
+            <option value="Rabbit">Rabbit</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <!-- Reason -->
+
+        <div class="form-group">
+          <label>Why do you want to adopt this animal? *</label>
+
+          <textarea placeholder="Write your reason..." required></textarea>
+        </div>
+
+        <!-- Submit -->
+
+        <button type="submit" class="submit-btn">Submit Application ♡</button>
+      </form>
+
+      <p class="note">Thank you for choosing PawCare! 🐾</p>
+    </div>
+
+    <script>
+      function showPet() {
+        let answer = document.getElementById("previousAdoption").value;
+
+        let section = document.getElementById("petSection");
+
+        let petType = document.getElementById("petType");
+
+        if (answer === "Yes") {
+          section.style.display = "block";
+          petType.required = true;
+        } else {
+          section.style.display = "none";
+          petType.required = false;
+          petType.value = "";
+        }
+      }
+
+      function submitForm(event) {
+        event.preventDefault();
+
+        alert("Your Adoption Application has been submitted successfully! 🐾");
+
+        document.getElementById("adoptionForm").reset();
+
+        document.getElementById("petSection").style.display = "none";
+      }
+    </script>
+  </body>
+</html>
